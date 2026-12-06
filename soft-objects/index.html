@@ -185,11 +185,11 @@
     <section class="signup" aria-label="Get notified">
       <p class="signup-title">Coming soon to <a href="https://apps.apple.com/us/app/metaballs-mobile/id6761600536" target="_blank" rel="noopener">Metaballs Mobile</a>.</p>
       <p class="signup-text">Sign up to get notified when it&rsquo;s available!</p>
-      <!-- Mailchimp: same list as /apps; this form's id + tags put signups in the Metaballs Mobile segment -->
-      <form class="subscribe-form" action="https://apposite.us21.list-manage.com/subscribe/post?u=4d77e4b606f49ab33e39b6777&amp;id=a4e7eb56d9&amp;f_id=002d40e6f0" method="post" target="_blank" novalidate>
-        <input type="hidden" name="tags" value="3146841,3146842">
-        <div style="position:absolute;left:-5000px" aria-hidden="true"><input type="text" name="b_4d77e4b606f49ab33e39b6777_a4e7eb56d9" tabindex="-1" value=""></div>
-        <input type="email" name="EMAIL" class="subscribe-input" placeholder="Your email" autocomplete="email" required aria-label="Email address">
+      <!-- listmonk (lists.apposite.ai): Metaballs / Vision Pro list. /js/subscribe.js submits in the
+           background so visitors stay in the demo; without JavaScript the form opens listmonk's signup page. -->
+      <form class="subscribe-form" action="https://lists.apposite.ai/subscription/form" method="get" target="_blank" data-lists="b8146eaa-e66e-4368-a037-6082ac5c14ee" novalidate>
+        <div style="position:absolute;left:-5000px" aria-hidden="true"><input type="text" class="subscribe-trap" tabindex="-1" autocomplete="off" value=""></div>
+        <input type="email" class="subscribe-input" placeholder="Your email" autocomplete="email" required aria-label="Email address">
         <button type="submit" class="subscribe-btn" aria-label="Subscribe">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
@@ -212,42 +212,8 @@
         navLinks.classList.remove('active');
       });
     });
-    // Signup: submit in the background (Mailchimp's JSONP endpoint) so visitors stay in the demo.
-    // If that endpoint can't be reached, fall back to the normal form post in a new tab.
+    // Signup is handled by /js/subscribe.js (listmonk). Reveal the form with the scene.
     (function () {
-      const form = document.querySelector('.subscribe-form');
-      const email = form.querySelector('.subscribe-input');
-      const msg = document.querySelector('.signup-msg');
-      const say = (text, done) => { msg.textContent = text; msg.classList.toggle('done', !!done); };
-      const clean = (html) => { const d = document.createElement('div'); d.innerHTML = html; return (d.textContent || '').replace(/^\d+\s*-\s*/, '').trim(); };
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        if (!email.checkValidity()) { say('Please enter a valid email.'); email.focus(); return; }
-        const cb = 'mc_cb_' + Date.now();
-        const url = form.action.replace('/post?', '/post-json?') + '&c=' + cb + '&' + new URLSearchParams(new FormData(form));
-        const script = document.createElement('script');
-        let settled = false;
-        const finish = () => { settled = true; form.removeAttribute('aria-busy'); script.remove(); delete window[cb]; };
-        const timer = setTimeout(() => { if (!settled) { finish(); form.submit(); say(''); } }, 8000);
-        window[cb] = (res) => {
-          clearTimeout(timer);
-          finish();
-          const text = clean(res && res.msg || '');
-          if (res && res.result === 'success') {
-            say(/confirm/i.test(text) ? 'Almost there \u2014 check your inbox to confirm.' : 'Thank you! We\u2019ll let you know.', true);
-            form.reset();
-          } else if (/already subscribed/i.test(text)) {
-            say('You\u2019re already on the list.', true);
-          } else {
-            say(text || 'Something went wrong. Please try again.');
-          }
-        };
-        script.onerror = () => { clearTimeout(timer); if (!settled) { finish(); form.submit(); } };
-        form.setAttribute('aria-busy', 'true');
-        say('');
-        script.src = url;
-        document.body.appendChild(script);
-      });
       // reveal with the scene
       const c = document.getElementById('c');
       new MutationObserver(() => { if (c.classList.contains('on')) document.querySelector('.signup').classList.add('ready'); })
@@ -260,5 +226,6 @@
     new ResizeObserver(fit).observe(nav);
     fit();
   </script>
+  <script src="/js/subscribe.js" defer></script>
 </body>
 </html>

@@ -418,6 +418,23 @@
       display: block;
     }
 
+    .subscribe-form[aria-busy="true"] {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .signup-msg {
+      min-height: 1.4em;
+      margin-top: 0.6rem;
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+    }
+
+    .signup-msg.done {
+      color: var(--color-text);
+      font-weight: 500;
+    }
+
     /* Footer */
     footer {
       padding: 2rem 4rem;
@@ -642,16 +659,18 @@
     <section class="cta-section">
       <p class="cta-label">More to Come</p>
       <p class="cta-text">Want to be the first to know about our new apps, projects, video series? Subscribe for updates.</p>
-      <form class="subscribe-form" action="https://apposite.us21.list-manage.com/subscribe/post?u=4d77e4b606f49ab33e39b6777&amp;id=a4e7eb56d9&amp;f_id=00e1e7e6f0" method="post" target="_blank">
-        <input type="hidden" name="tags" value="2999788">
-        <div style="position:absolute;left:-5000px" aria-hidden="true"><input type="text" name="b_4d77e4b606f49ab33e39b6777_a4e7eb56d9" tabindex="-1" value=""></div>
-        <input type="email" name="EMAIL" class="subscribe-input" placeholder="Your email" required>
+      <!-- listmonk (lists.apposite.ai): Apposite News list. js/subscribe.js submits in the background;
+           without JavaScript the form opens listmonk's own signup page. -->
+      <form class="subscribe-form" action="https://lists.apposite.ai/subscription/form" method="get" target="_blank" data-lists="0766a3f2-5496-4c9f-887c-0eda00455117" novalidate>
+        <div style="position:absolute;left:-5000px" aria-hidden="true"><input type="text" class="subscribe-trap" tabindex="-1" autocomplete="off" value=""></div>
+        <input type="email" class="subscribe-input" placeholder="Your email" autocomplete="email" required aria-label="Email address">
         <button type="submit" class="subscribe-btn" aria-label="Subscribe">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
             <path d="M5 12h14M13 6l6 6-6 6"/>
           </svg>
         </button>
       </form>
+      <p class="signup-msg" role="status" aria-live="polite"></p>
     </section>
   </main>
 
@@ -678,5 +697,6 @@
       });
     });
   </script>
+  <script src="/js/subscribe.js" defer></script>
 </body>
 </html>
