@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VHS Effect · Simulated VCR &amp; Tape Engine for iPhone &amp; Mac | Apposite</title>
+  <meta name="description" content="VHS Effect plays digital video through a simulated VCR. Real 480-line NTSC signal physics, three blank tapes, three decks, coupled tape audio, and frame-accurate glitches. Out on iPhone, macOS coming soon as a universal purchase.">
+  <link rel="canonical" href="https://www.apposite.ai/vhs/">
+  <meta property="og:title" content="VHS Effect · Simulated VCR &amp; Tape Engine">
+  <meta property="og:description" content="Pick a tape, pick a VCR, and decide how many times it's been copied. Out on iPhone, macOS coming soon as a universal purchase.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.apposite.ai/vhs/">
+  <meta property="og:image" content="https://www.apposite.ai/images/vhs/card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-itunes-app" content="app-id=6838953813">
+  <meta name="theme-color" content="#f2ede2">
+  <link href="../images/favicon.png" rel="shortcut icon" type="image/x-icon">
+  <link href="../images/vhs/icon.png" rel="apple-touch-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Darker+Grotesque:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/vhs.css">
+</head>
+<body>
+  <nav>
+    <a href="../index.html" class="logo">Apposite</a>
+    <button class="nav-toggle" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="../apps.html">Apps</a></li>
+      <li><a href="../immersive.html">Immersive</a></li>
+      <li><a href="../support.html">Support</a></li>
+      <li><a href="../about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <header class="vhs-wrap vhs-hero">
+      <div class="vhs-hero-grid">
+        <div>
+          <div class="vhs-identity">
+            <img class="vhs-icon" src="../images/vhs/icon.png" width="256" height="256" alt="VHS Effect app icon: cream cassette sleeve with rainbow bands and a smoked tape window">
+            <div class="vhs-id-meta">
+              <span class="vhs-id-sub">iPhone · macOS coming soon (Universal)</span>
+              <span class="vhs-id-price">$4.99 once. Includes Mac when it lands.</span>
+            </div>
+          </div>
+          <h1 class="vhs-title">VHS Effect</h1>
+        </div>
+
+        <div class="vhs-hero-side">
+          <p class="vhs-hero-lede">Plays digital video through a simulated VCR. The picture drops to 480 lines, color bleeds past the edges, the tape wobbles, and the audio picks up hiss. What comes out looks like a cassette pulled from a shoebox in your parents' closet.</p>
+          <div class="vhs-hero-actions">
+            <a class="vhs-btn-primary" href="https://apps.apple.com/us/app/vhs-effect-80s-retro-video/id6838953813" target="_blank" rel="noopener">Download on the App Store</a>
+            <a class="vhs-btn-secondary" href="#compare">Inspect the signal</a>
+          </div>
+          <p class="vhs-hero-note">iOS 26 now · macOS 26 coming soon · All Metal · 100% on-device</p>
+        </div>
+      </div>
+
+      <div class="vhs-banner">
+        <video src="../media/vhs/header.mp4" poster="../images/vhs/header.jpg" autoplay muted loop playsinline aria-label="Looping 1980s cassette sleeve stripes run through the VHS Effect Metal signal engine"></video>
+      </div>
+      <div class="vhs-banner-caption">
+        <span>Cassette sleeve stripes processed live through TapeEngine (Home Video SP, Living Room VCR).</span>
+        <span>480i · 4×fsc (14.318 MHz)</span>
+      </div>
+    </header>
+
+    <!-- Interactive Before / After Monitor -->
+    <section id="compare" class="vhs-stage-band" aria-labelledby="compare-heading">
+      <div class="vhs-wrap">
+        <div class="vhs-stage-head">
+          <div>
+            <p class="vhs-kicker">Real TapeEngine Output</p>
+            <h2 id="compare-heading" class="vhs-h2">Drag across the tape</h2>
+          </div>
+          <div class="vhs-scene-tabs" role="group" aria-label="Choose comparison clip">
+            <button type="button" class="vhs-scene-tab" data-scene="stripmall" aria-pressed="true">Strip Mall</button>
+            <button type="button" class="vhs-scene-tab" data-scene="foodcourt" aria-pressed="false">Food Court</button>
+            <button type="button" class="vhs-scene-tab" data-scene="lipstick" aria-pressed="false">Portrait</button>
+          </div>
+        </div>
+
+        <div class="vhs-compare" id="vhsCompare" style="--split: 50%">
+          <img class="vhs-compare-img vhs-compare-after" id="compareAfter" src="../images/vhs/after-stripmall.jpg" width="1280" height="720" alt="Strip mall at dusk after VHS Effect processing, showing chroma bleed, luma grain, a 1994 date stamp, and head-switching noise along the bottom">
+          <img class="vhs-compare-img vhs-compare-before" id="compareBefore" src="../images/vhs/before-stripmall.jpg" width="1280" height="720" alt="Clean digital original of the strip mall at dusk">
+          <span class="vhs-compare-label vhs-compare-label-left">Original</span>
+          <span class="vhs-compare-label vhs-compare-label-right">Home Video · T-120 SP</span>
+          <input class="vhs-compare-range" id="compareRange" type="range" min="2" max="98" value="50" aria-label="Before and after split position">
+          <div class="vhs-compare-line" aria-hidden="true">
+            <div class="vhs-compare-knob">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="vhs-stage-foot">
+          <span>Home Video (T-120 SP) played on the Living Room VCR, composite out, with camcorder date stamp burned in before tape.</span>
+          <span>Same split line in the Mac app (coming soon)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tapes, Decks, and Generations -->
+    <section class="vhs-section">
+      <div class="vhs-wrap">
+        <div class="vhs-split-head">
+          <div>
+            <div class="vhs-stripes" aria-hidden="true"><span></span><span></span><span></span></div>
+            <h2 class="vhs-h2">Pick a tape.<br>Pick a VCR.</h2>
+          </div>
+          <p class="vhs-lead-copy">Most retro filters paste a looping static texture over sharp digital footage. VHS Effect models the recording and playback chain itself: tape stock sets luma bandwidth, chroma smear, and dropout rate; the VCR sets timebase wobble, flagging, and head-switching noise.</p>
+        </div>
+
+        <div class="vhs-tapes-grid">
+          <article class="vhs-tape-item">
+            <div class="vhs-sleeve" aria-hidden="true">
+              <!-- Lumina HG sleeve from Shared/TapeSleeve.swift -->
+              <svg viewBox="0 0 112 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="112" height="200" fill="#f5f2e8"/>
+                <text x="9" y="25" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="16" fill="#1b1a1d">LUMINA</text>
+                <text x="9" y="59" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="40" fill="#1b1a1d">HG</text>
+                <text x="9" y="70" font-family="IBM Plex Mono, monospace" font-size="5.5" letter-spacing="0.4" fill="#3b3a3f">HIGH GRADE VIDEO CASSETTE</text>
+                <rect x="9" y="80" width="74" height="14.4" fill="#298cd9"/>
+                <rect x="9" y="94.4" width="74" height="14.4" fill="#5cb84d"/>
+                <rect x="9" y="108.8" width="74" height="14.4" fill="#fad61a"/>
+                <rect x="9" y="123.2" width="74" height="14.4" fill="#fa8c1f"/>
+                <rect x="9" y="137.6" width="74" height="14.4" fill="#ed4080"/>
+                <rect x="9" y="177" width="18" height="10" fill="none" stroke="#1b1a1d" stroke-width="1"/>
+                <text x="12" y="185" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="6.5" fill="#1b1a1d">VHS</text>
+                <text x="103" y="187" text-anchor="end" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="16" fill="#1b1a1d">T-120</text>
+                <polygon points="112,112 94,129 94,135 112,152" fill="#19191c"/>
+              </svg>
+            </div>
+            <div>
+              <p class="vhs-tape-code">T-120 · HG</p>
+              <h3 class="vhs-tape-name">Pristine</h3>
+              <p class="vhs-tape-desc">A high-grade cassette fresh out of the wrapper. Tighter luma rolloff, quiet grain, and rich color for a clean late-80s broadcast look.</p>
+            </div>
+          </article>
+
+          <article class="vhs-tape-item">
+            <div class="vhs-sleeve" aria-hidden="true">
+              <!-- VidTek 120 sleeve from Shared/TapeSleeve.swift -->
+              <svg viewBox="0 0 112 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="112" height="200" fill="#f2ebd6"/>
+                <polygon points="0,72 69,200 0,200" fill="#262961"/>
+                <polygon points="0,52 78,200 84,200 0,62" fill="#db1f38"/>
+                <polygon points="0,44 72,200 76,200 0,49" fill="#335cc7"/>
+                <polygon points="0,38 68,200 70,200 0,41" fill="#262961"/>
+                <text x="101" y="26" text-anchor="end" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="18" fill="#262961">VIDTEK</text>
+                <text x="101" y="34" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="5" fill="#262961">VIDEO CASSETTE</text>
+                <text x="101" y="68" text-anchor="end" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="36" fill="#db1f38">120</text>
+                <text x="101" y="79" text-anchor="end" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="7" fill="#db1f38">T-120 SR</text>
+                <text x="101" y="185" text-anchor="end" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="24" fill="#262961">SR</text>
+                <polygon points="112,112 94,129 94,135 112,152" fill="#19191c"/>
+              </svg>
+            </div>
+            <div>
+              <p class="vhs-tape-code">T-120 · SP</p>
+              <h3 class="vhs-tape-name">Home Video</h3>
+              <p class="vhs-tape-desc">Everyday standard play, calibrated against an RF capture of the 1984 Technatest tape. Real peaking overshoot and six-sample chroma lag.</p>
+            </div>
+          </article>
+
+          <article class="vhs-tape-item">
+            <div class="vhs-sleeve" aria-hidden="true">
+              <!-- Chromex EP sleeve from Shared/TapeSleeve.swift -->
+              <svg viewBox="0 0 112 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="112" height="200" fill="#ffc717"/>
+                <polygon points="47,0 112,0 112,60" fill="#141414"/>
+                <g stroke="#141414" stroke-width="1.4">
+                  <line x1="34" y1="0" x2="112" y2="72"/>
+                  <line x1="30" y1="0" x2="112" y2="83"/>
+                  <line x1="26" y1="0" x2="112" y2="94"/>
+                  <line x1="22" y1="0" x2="112" y2="105"/>
+                </g>
+                <text x="104" y="26" text-anchor="end" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="24" fill="#ffc717">EP</text>
+                <text x="27" y="182" transform="rotate(-90 27 182)" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="27" fill="#de1a1f">CHROMEX</text>
+                <text x="47" y="96" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="8.5" fill="#1a1a1a">Video</text>
+                <text x="47" y="106" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="8.5" fill="#1a1a1a">Cassette</text>
+                <text x="47" y="121" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="16" fill="#1a1a1a">T-120</text>
+                <rect x="47" y="126" width="28" height="12" fill="#de1a1f"/>
+                <text x="61" y="135" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="7" fill="#fff">6 HRS</text>
+                <polygon points="112,112 94,129 94,135 112,152" fill="#19191c"/>
+              </svg>
+            </div>
+            <div>
+              <p class="vhs-tape-code">T-120 · EP</p>
+              <h3 class="vhs-tape-name">Six-Hour</h3>
+              <p class="vhs-tape-desc">Extended play at a third of the tape speed. Soft edges, grainy shadows, smeared color, and the occasional dropout across the frame.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="vhs-decks-wrap">
+          <div>
+            <p class="vhs-kicker">Playback Hardware</p>
+            <h2 class="vhs-h2">Three decks,<br>six generations</h2>
+            <div class="vhs-gen-callout">
+              <h3>Dub it again</h3>
+              <p>Copy a copy of a copy, up to six generations. Every pass actually runs the footage back through composite dubbing and the tape chain. Color slips further behind luma, noise builds up, and audio loses its top end the way bootleg tapes did.</p>
+            </div>
+          </div>
+
+          <ul class="vhs-deck-list">
+            <li>
+              <svg class="vhs-deck-art" viewBox="0 0 120 48" aria-hidden="true">
+                <rect x="0" y="4" width="120" height="40" rx="4" fill="#2d2d31"/>
+                <rect x="2" y="5" width="116" height="1.5" fill="#fff" fill-opacity="0.1"/>
+                <rect x="29" y="10" width="60" height="11" rx="1.5" fill="#18181b"/>
+                <rect x="48" y="14.5" width="22" height="2" fill="#fff" fill-opacity="0.5"/>
+                <rect x="24" y="26" width="70" height="10" rx="1.5" fill="#0d0d10"/>
+                <rect x="50" y="27.5" width="20" height="7" rx="1" fill="#050507"/>
+                <text x="60" y="33" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="5.5" fill="#59bfff">0:00</text>
+                <rect x="6" y="29" width="6" height="4.5" rx="1" fill="#5f5f66"/>
+                <rect x="14" y="29" width="6" height="4.5" rx="1" fill="#5f5f66"/>
+                <circle cx="106" cy="20" r="9" fill="#1d1d21" stroke="#666" stroke-width="1"/>
+                <polygon points="107,17 112,20 107,23" fill="#999"/>
+                <rect x="100" y="17.5" width="4" height="5" fill="#999"/>
+                <circle cx="106" cy="35" r="2.2" fill="#e03131"/>
+              </svg>
+              <div>
+                <div class="vhs-deck-name">Living Room VCR</div>
+                <div class="vhs-deck-spec">Four-head consumer deck · Composite out</div>
+                <p class="vhs-deck-desc">The family machine under the television. Everyday line jitter, mild top-of-frame flagging, and head-switching noise along the bottom.</p>
+              </div>
+            </li>
+            <li>
+              <svg class="vhs-deck-art" viewBox="0 0 120 48" aria-hidden="true">
+                <rect x="0" y="5" width="120" height="38" rx="2.5" fill="#bcbcc0"/>
+                <line x1="0" y1="20" x2="120" y2="20" stroke="#737378" stroke-width="1"/>
+                <rect x="40" y="9" width="50" height="8" rx="1" fill="#7c7c82"/>
+                <rect x="5" y="24" width="24" height="9" rx="1" fill="#09090b"/>
+                <text x="17" y="30.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="5.5" fill="#4dd8ff">12:00</text>
+                <rect x="36" y="25" width="7.5" height="7.5" rx="0.8" fill="#ebebee"/>
+                <rect x="45" y="25" width="7.5" height="7.5" rx="0.8" fill="#ebebee"/>
+                <rect x="54" y="25" width="7.5" height="7.5" rx="0.8" fill="#ebebee"/>
+                <rect x="63" y="25" width="7.5" height="7.5" rx="0.8" fill="#5a5a60"/>
+                <rect x="72" y="25" width="7.5" height="7.5" rx="0.8" fill="#ebebee"/>
+                <rect x="81" y="25" width="7.5" height="7.5" rx="0.8" fill="#ebebee"/>
+                <rect x="90" y="25" width="7.5" height="7.5" rx="0.8" fill="#ebebee"/>
+                <circle cx="107" cy="28.5" r="2.2" fill="#e03131"/>
+              </svg>
+              <div>
+                <div class="vhs-deck-name">Editing Deck</div>
+                <div class="vhs-deck-spec">Built-in TBC · Comb filter · DNR</div>
+                <p class="vhs-deck-desc">Brushed-silver deck with a time-base corrector and noise reduction. Keeps horizontal lines rock-steady when you want tape color without the wobble.</p>
+              </div>
+            </li>
+            <li>
+              <svg class="vhs-deck-art" viewBox="0 0 120 48" aria-hidden="true">
+                <rect x="0" y="6" width="120" height="37" rx="3" fill="#494b52"/>
+                <rect x="24" y="10" width="62" height="12" rx="1.5" fill="#1c1c1e"/>
+                <rect x="48" y="14.5" width="15" height="2" fill="#d9b359"/>
+                <rect x="24" y="27" width="62" height="10" rx="1.5" fill="#121215"/>
+                <rect x="45" y="28" width="20" height="7.5" rx="1" fill="#060608"/>
+                <text x="55" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="5.5" fill="#73ff99">12:00</text>
+                <circle cx="104" cy="21" r="9.5" fill="#27272b"/>
+                <circle cx="104" cy="21" r="5.5" fill="#4c4c52"/>
+                <rect x="6" y="19" width="7" height="4" rx="1" fill="#727279"/>
+                <rect x="6" y="27" width="7" height="4" rx="1" fill="#727279"/>
+                <rect x="95" y="35" width="7" height="3.5" rx="1" fill="#cc2626"/>
+              </svg>
+              <div>
+                <div class="vhs-deck-name">Thrift Store VCR</div>
+                <div class="vhs-deck-spec">Worn heads · No dropout compensation</div>
+                <p class="vhs-deck-desc">Heavy flagging, drifting chroma phase, tracking that never quite locks, and a green 12:00 clock nobody has set since 1993.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Glitches on Cue + Mac Timeline -->
+    <section class="vhs-section vhs-section-alt">
+      <div class="vhs-wrap">
+        <div class="vhs-split-head">
+          <div>
+            <p class="vhs-kicker">iPhone Glitch Pad &amp; Mac Timeline (Coming Soon)</p>
+            <h2 class="vhs-h2">Glitches on cue</h2>
+          </div>
+          <p class="vhs-lead-copy">Drop seven mechanical tape failures on the exact frame you want, set how hard they hit, and drag their handles to time the recovery. The upcoming Mac app adds keyframed easing curves for tracking error, tape wear, and sound mix.</p>
+        </div>
+
+        <figure class="vhs-mac-frame">
+          <img src="../images/vhs/mac-app.jpg" width="1600" height="1000" alt="VHS Effect for macOS showing a before-and-after split over an indoor pool, three cassette sleeves, three VCR decks, and color-coded glitch events on the timeline" loading="lazy">
+        </figure>
+
+        <div class="vhs-glitches-grid">
+          <ul class="vhs-glitch-list">
+            <li>
+              <span class="vhs-glitch-name"><span class="vhs-swatch" style="background:var(--ink-lumina-blue)"></span>Tracking Glitch</span>
+              <span class="vhs-glitch-desc">A mistracking noise bar sweeps through the field while horizontal jitter spikes.</span>
+            </li>
+            <li>
+              <span class="vhs-glitch-name"><span class="vhs-swatch" style="background:var(--ink-lumina-yellow)"></span>Dropout Burst</span>
+              <span class="vhs-glitch-desc">Sudden clusters of oxide flakes tear bright streaks across scanlines.</span>
+            </li>
+            <li>
+              <span class="vhs-glitch-name"><span class="vhs-swatch" style="background:var(--ink-vidtek-red)"></span>Head Clog</span>
+              <span class="vhs-glitch-desc">FM carrier drops out: the image washes into snow and the color killer engages.</span>
+            </li>
+            <li>
+              <span class="vhs-glitch-name"><span class="vhs-swatch" style="background:var(--ink-lumina-pink)"></span>Tape Crease</span>
+              <span class="vhs-glitch-desc">A crinkled inch of tape kicks jitter, tracking, dropouts, and snow at once.</span>
+            </li>
+            <li>
+              <span class="vhs-glitch-name"><span class="vhs-swatch" style="background:var(--ink-lumina-green)"></span>Sync Tear</span>
+              <span class="vhs-glitch-desc">Corrupted horizontal sync kicks the TV's line oscillator, tearing and pulling back in.</span>
+            </li>
+            <li>
+              <span class="vhs-glitch-name"><span class="vhs-swatch" style="background:var(--ink-vidtek-paper)"></span>Vertical Roll</span>
+              <span class="vhs-glitch-desc">Vertical lock drops, rolls whole 525-line frames past the screen, and catches again.</span>
+            </li>
+            <li>
+              <span class="vhs-glitch-name"><span class="vhs-swatch" style="background:var(--ink-lumina-orange)"></span>Camcorder Cut</span>
+              <span class="vhs-glitch-desc">Resuming from record-pause: the servo bumps and the picture bounces vertically.</span>
+            </li>
+          </ul>
+
+          <aside class="vhs-osd-note">
+            <div class="vhs-osd-stamp" aria-hidden="true">3:32 PM<br>JUL 4 1994</div>
+            <h3>True-to-signal overlays</h3>
+            <p>The 5×7 camcorder date stamp (amber, white, or green, advancing in real time from 1976 to 2009) is burned in <em>before</em> the tape pass, so it smears, bleeds, and jitters right along with the picture.</p>
+            <p>The VCR's <strong>PLAY ▶</strong> indicator is added at playback, sitting crisp on top of the tape the way a real deck drew it.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- iPhone + Coupled Tape Audio -->
+    <section class="vhs-section">
+      <div class="vhs-wrap">
+        <div class="vhs-phone-split">
+          <figure class="vhs-phone-col">
+            <div class="vhs-phone">
+              <video src="../media/vhs/iphone-preview.mp4" poster="../images/vhs/iphone-preview.jpg" autoplay muted loop playsinline aria-label="VHS Effect on iPhone switching between cassette sleeves, VCR decks, glitches, and tape audio"></video>
+            </div>
+            <figcaption class="vhs-phone-caption">iPhone now · macOS coming soon</figcaption>
+          </figure>
+
+          <ul class="vhs-points">
+            <li>
+              <h3>The sound gets taped too</h3>
+              <p>A single transport model (capstan eccentricity, reel tension, motor cogging, and head drum rotation) drives both horizontal video wobble and audio wow and flutter. When the picture shifts, the pitch bends with it.</p>
+            </li>
+            <li>
+              <h3>Linear or Hi-Fi track</h3>
+              <p>Pick the mono linear edge track for narrow bandwidth, hiss, and audible tape stretch. Switch to Hi-Fi for 1984-style FM stereo with a faint 59.94 Hz head-switching buzz that grows as the tape wears. Or turn tape audio off to keep your original mix.</p>
+            </li>
+            <li>
+              <h3>Built for real exports</h3>
+              <p>Import from Photos or Files on iPhone, with <code>.vhsproj</code> project files coming on Mac. Scrub in real time, hold the image to compare with the original, and export in H.264, HEVC, ProRes 422, or ProRes 422 HQ, with optional 4:3 crop and CRT overscan.</p>
+            </li>
+          </ul>
+        </div>
+
+        <aside id="audio-update" class="vhs-bulletin" aria-labelledby="audio-update-title">
+          <div class="vhs-bulletin-label">
+            Release note · v1.0.1
+            <span class="vhs-bulletin-status">Fix on the way</span>
+          </div>
+          <div>
+            <h3 id="audio-update-title">Audio playback &amp; Sound mix in v1.0 for iPhone</h3>
+            <p>We tracked down an audio bug in the initial v1.0 iPhone release that can cause extra wobble or choppiness during playback, especially when the Sound mix slider is set partway between 0% and 100%. A fix is already built and on its way to the App Store in v1.0.1.</p>
+            <p>In the meantime, leaving Sound mix at 100% or turning Tape sound off avoids the mid-mix wobble in exported videos. If you run into anything else, email <a href="mailto:support@apposite.ai">support@apposite.ai</a>.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Technical Specification Sheet -->
+    <section id="specs" class="vhs-section vhs-section-alt">
+      <div class="vhs-wrap">
+        <div class="vhs-specs-grid">
+          <div>
+            <div class="vhs-stripes" aria-hidden="true"><span></span><span></span><span></span></div>
+            <h2 class="vhs-h2">Signal chain<br>specifications</h2>
+            <p class="vhs-lead-copy" style="margin-top: 1.25rem;">Noise is hashed deterministically from seed, frame index, and scanline, so scrubbing, live playback, and final export match frame for frame.</p>
+          </div>
+
+          <dl class="vhs-specs-table">
+            <div class="vhs-specs-row">
+              <dt>Signal grid</dt>
+              <dd>480 active NTSC lines (interleaved fields), sampled at 4×fsc (14.318 MHz) in YIQ. Wider aspect ratios get proportionally wider lines.</dd>
+            </div>
+            <div class="vhs-specs-row">
+              <dt>Calibration</dt>
+              <dd>Home Video SP tuned against an RF capture of the 1984 Technatest test tape; EP ratios measured from a single-deck Panasonic PV-9661 recording.</dd>
+            </div>
+            <div class="vhs-specs-row">
+              <dt>Color path</dt>
+              <dd>629 kHz color-under chroma band-limit, ~6-sample delay behind luma, per-line anisotropic chroma noise, and selectable composite dot crawl or S-Video.</dd>
+            </div>
+            <div class="vhs-specs-row">
+              <dt>Audio engine</dt>
+              <dd>48 kHz real-time AudioTap and offline export. Linear mono edge track or Hi-Fi FM stereo with 59.94 Hz head-switching buzz.</dd>
+            </div>
+            <div class="vhs-specs-row">
+              <dt>Export codecs</dt>
+              <dd>MP4 (H.264, HEVC) and MOV (ProRes 422, ProRes 422 HQ). Background GPU export supported on iPhone.</dd>
+            </div>
+            <div class="vhs-specs-row">
+              <dt>Architecture</dt>
+              <dd>Native Swift and Metal. Zero third-party dependencies. Requires iOS 26 (macOS 26 version coming soon).</dd>
+            </div>
+            <div class="vhs-specs-row">
+              <dt>Privacy</dt>
+              <dd>Every frame stays on your device. No accounts, no analytics, no cloud uploads, no watermarks.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing -->
+    <section class="vhs-close">
+      <div class="vhs-wrap vhs-close-inner">
+        <div>
+          <div class="vhs-stripes" aria-hidden="true"><span></span><span></span><span></span></div>
+          <h2 class="vhs-close-title">Pay once. Keep it.</h2>
+          <p class="vhs-close-copy">Buy it on iPhone today and get the Mac app included as a universal purchase when it lands. No subscription, no watermark, no ads, and no account required.</p>
+        </div>
+        <div class="vhs-close-action">
+          <a class="vhs-btn-light" href="https://apps.apple.com/us/app/vhs-effect-80s-retro-video/id6838953813" target="_blank" rel="noopener">Download on the App Store</a>
+          <span class="vhs-close-sub">$4.99 universal purchase · iPhone now, macOS coming soon</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="vhs-wrap">
+      <div>VHS Effect, an <a href="../index.html">Apposite</a> app.</div>
+      <div class="vhs-footer-links">
+        <a href="../apps.html">Apps</a>
+        <a href="../support.html">Support</a>
+        <a href="../vhs-effect-privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('active');
+      navLinks.classList.toggle('active');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navToggle.classList.remove('active');
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // Reduced motion: pause looping videos so posters show cleanly
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('video').forEach(v => {
+        v.removeAttribute('autoplay');
+        v.pause();
+      });
+    }
+
+    // Interactive before/after split line & scene switcher
+    const compare = document.getElementById('vhsCompare');
+    const range = document.getElementById('compareRange');
+    const beforeImg = document.getElementById('compareBefore');
+    const afterImg = document.getElementById('compareAfter');
+
+    const SCENES = {
+      stripmall: {
+        before: '../images/vhs/before-stripmall.jpg',
+        after: '../images/vhs/after-stripmall.jpg',
+        beforeAlt: 'Clean digital original of a strip mall parking lot at dusk',
+        afterAlt: 'Strip mall at dusk run through VHS Effect with chroma bleed, a 1994 date stamp, and head-switching noise'
+      },
+      foodcourt: {
+        before: '../images/vhs/before-foodcourt.jpg',
+        after: '../images/vhs/after-foodcourt.jpg',
+        beforeAlt: 'Clean digital original of a 1980s shopping mall food court',
+        afterAlt: 'Shopping mall food court run through VHS Effect with tape softness, a 1994 date stamp, and head-switching noise'
+      },
+      lipstick: {
+        before: '../images/vhs/before-lipstick.jpg',
+        after: '../images/vhs/after-lipstick.jpg',
+        beforeAlt: 'Clean digital portrait of a woman applying lipstick',
+        afterAlt: 'Portrait run through VHS Effect showing tape grain, chroma bleed on red lipstick, and a 1994 date stamp'
+      }
+    };
+
+    function setSplit(pct) {
+      const clamped = Math.min(98, Math.max(2, Number(pct)));
+      compare.style.setProperty('--split', clamped + '%');
+      range.value = clamped;
+    }
+
+    range.addEventListener('input', e => setSplit(e.target.value));
+    compare.addEventListener('pointerdown', () => {
+      document.body.style.userSelect = 'none';
+      const clear = () => {
+        document.body.style.userSelect = '';
+        window.removeEventListener('pointerup', clear);
+        window.removeEventListener('pointercancel', clear);
+      };
+      window.addEventListener('pointerup', clear);
+      window.addEventListener('pointercancel', clear);
+    });
+
+    document.querySelectorAll('.vhs-scene-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.scene;
+        const scene = SCENES[key];
+        if (!scene) return;
+        document.querySelectorAll('.vhs-scene-tab').forEach(b => {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        beforeImg.src = scene.before;
+        beforeImg.alt = scene.beforeAlt;
+        afterImg.src = scene.after;
+        afterImg.alt = scene.afterAlt;
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1170 @@
+/* ==========================================================================
+   VHS Effect: product page for apposite.ai/vhs/
+   Warm blank-cassette sleeve paper ground (#f2ede2), matte chassis dark
+   monitor stages (#111015), and inks pulled straight from Shared/TapeInk.swift.
+   Studio nav is preserved so /vhs/ reads as part of apposite.ai.
+   ========================================================================== */
+
+:root {
+  --vhs-paper: #f2ede2;
+  --vhs-paper-deep: #e8e1d2;
+  --vhs-ink: #17161a;
+  --vhs-ink-muted: #4f4a44;
+  --vhs-ink-subtle: #787169;
+  --vhs-rule: rgba(23, 22, 26, 0.14);
+  --vhs-rule-strong: rgba(23, 22, 26, 0.28);
+
+  --vhs-stage: #111015;
+  --vhs-stage-elevated: #1b1a21;
+  --vhs-stage-ink: #f3efe6;
+  --vhs-stage-muted: #aba69e;
+  --vhs-stage-rule: rgba(243, 239, 230, 0.14);
+
+  /* Cassette sleeve inks from Shared/TapeInk.swift */
+  --ink-vidtek-red: #db1f38;
+  --ink-vidtek-navy: #262961;
+  --ink-vidtek-blue: #335cc7;
+  --ink-vidtek-paper: #f2ebd6;
+  --ink-lumina-blue: #298cd9;
+  --ink-lumina-green: #5cb84d;
+  --ink-lumina-yellow: #fad61a;
+  --ink-lumina-orange: #fa8c1f;
+  --ink-lumina-pink: #ed4080;
+  --ink-chromex-yellow: #ffc717;
+  --ink-amber: #d97714;
+
+  /* Typography */
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Studio nav tokens (matching apps.html) */
+  --font-sans: "Darker Grotesque", -apple-system, sans-serif;
+  --color-text: #1a1918;
+  --color-text-muted: #6b6560;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--vhs-paper);
+  color: var(--vhs-ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--ink-vidtek-red);
+  color: #fff;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+/* --------------------------------------------------------------------------
+   Studio nav (matches apps.html, /dial, /softbreak)
+   -------------------------------------------------------------------------- */
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 2rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(242, 237, 226, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(23, 22, 26, 0.06);
+}
+
+.logo {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 3rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-text);
+  transition: width 0.35s var(--ease-out-expo);
+}
+
+.nav-links a:hover {
+  color: var(--color-text);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  z-index: 101;
+}
+
+.nav-toggle span {
+  width: 20px;
+  height: 1.5px;
+  background: var(--color-text);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.nav-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(4px, 5px);
+}
+
+.nav-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(4px, -5px);
+}
+
+/* --------------------------------------------------------------------------
+   Layout & Structural Elements
+   -------------------------------------------------------------------------- */
+
+.vhs-wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 3rem;
+}
+
+.vhs-section {
+  padding: 6rem 0;
+}
+
+.vhs-section-alt {
+  background: var(--vhs-paper-deep);
+  border-top: 1px solid var(--vhs-rule);
+  border-bottom: 1px solid var(--vhs-rule);
+}
+
+/* VidTek three-bar cassette stripe rule (from Marketing/compose_shots.py) */
+.vhs-stripes {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 84px;
+}
+
+.vhs-stripes span {
+  display: block;
+  height: 3px;
+}
+
+.vhs-stripes span:nth-child(1) { background: var(--ink-vidtek-red); }
+.vhs-stripes span:nth-child(2) { background: var(--ink-vidtek-blue); }
+.vhs-stripes span:nth-child(3) { background: var(--ink-vidtek-navy); }
+
+.vhs-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--vhs-ink-subtle);
+}
+
+.vhs-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 0.96;
+  letter-spacing: 0.01em;
+  color: var(--vhs-ink);
+  margin-top: 0.75rem;
+}
+
+.vhs-lead-copy {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--vhs-ink-muted);
+  max-width: 60ch;
+}
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+
+.vhs-hero {
+  padding-top: 9.5rem;
+  padding-bottom: 5rem;
+}
+
+.vhs-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 3rem 4rem;
+  align-items: end;
+}
+
+.vhs-identity {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.vhs-icon {
+  width: 90px;
+  height: 90px;
+  margin: -6px 0 -6px -6px;
+  filter: drop-shadow(0 12px 18px rgba(23, 22, 26, 0.22));
+  flex-shrink: 0;
+}
+
+.vhs-id-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.vhs-id-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vhs-ink-subtle);
+}
+
+.vhs-id-price {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--vhs-ink);
+}
+
+.vhs-title {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 10vw, 7.25rem);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  color: var(--vhs-ink);
+}
+
+.vhs-hero-side {
+  padding-bottom: 0.35rem;
+}
+
+.vhs-hero-lede {
+  font-size: 1.2rem;
+  line-height: 1.55;
+  color: var(--vhs-ink-muted);
+  margin-bottom: 1.75rem;
+}
+
+.vhs-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.vhs-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: var(--vhs-ink);
+  color: var(--vhs-paper);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.95rem 1.5rem;
+  border: 1px solid var(--vhs-ink);
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.vhs-btn-primary:hover {
+  background: var(--ink-vidtek-red);
+  border-color: var(--ink-vidtek-red);
+  color: #fff;
+}
+
+.vhs-btn-secondary {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--vhs-ink);
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--vhs-rule-strong);
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.vhs-btn-secondary:hover {
+  color: var(--ink-vidtek-red);
+  border-color: var(--ink-vidtek-red);
+}
+
+.vhs-hero-note {
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--vhs-ink-subtle);
+  letter-spacing: 0.04em;
+}
+
+.vhs-banner {
+  margin-top: 3.5rem;
+  background: var(--vhs-stage);
+  border: 1px solid var(--vhs-ink);
+  aspect-ratio: 21 / 9;
+  overflow: hidden;
+  position: relative;
+}
+
+.vhs-banner video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vhs-banner-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--vhs-ink-subtle);
+}
+
+/* --------------------------------------------------------------------------
+   Interactive Before / After Stage (Dark Monitor Band)
+   -------------------------------------------------------------------------- */
+
+.vhs-stage-band {
+  background: var(--vhs-stage);
+  color: var(--vhs-stage-ink);
+  padding: 5.5rem 0;
+  border-top: 1px solid var(--vhs-ink);
+  border-bottom: 1px solid var(--vhs-ink);
+}
+
+.vhs-stage-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.vhs-stage-head .vhs-kicker {
+  color: var(--vhs-stage-muted);
+}
+
+.vhs-stage-head .vhs-h2 {
+  color: var(--vhs-stage-ink);
+}
+
+.vhs-scene-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.vhs-scene-tab {
+  appearance: none;
+  background: transparent;
+  color: var(--vhs-stage-muted);
+  border: 1px solid var(--vhs-stage-rule);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.55rem 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.vhs-scene-tab:hover {
+  color: var(--vhs-stage-ink);
+  border-color: rgba(243, 239, 230, 0.4);
+}
+
+.vhs-scene-tab[aria-pressed="true"] {
+  background: var(--vhs-stage-ink);
+  color: var(--vhs-stage);
+  border-color: var(--vhs-stage-ink);
+}
+
+.vhs-compare {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #08080b;
+  border: 1px solid var(--vhs-stage-rule);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  --split: 50%;
+}
+
+.vhs-compare-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.vhs-compare-before {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+
+.vhs-compare-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  width: 2px;
+  background: rgba(255, 255, 255, 0.92);
+  transform: translateX(-1px);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.vhs-compare-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(17, 16, 21, 0.88);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+
+.vhs-compare-knob svg {
+  width: 18px;
+  height: 18px;
+}
+
+.vhs-compare-label {
+  position: absolute;
+  top: 1rem;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.6rem;
+  background: rgba(17, 16, 21, 0.78);
+  color: var(--vhs-stage-ink);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+
+.vhs-compare-label-left { left: 1rem; }
+.vhs-compare-label-right { right: 1rem; }
+
+/* Accessible range control stretched over the comparison frame */
+.vhs-compare-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 4;
+}
+
+.vhs-compare-range:focus-visible ~ .vhs-compare-line .vhs-compare-knob {
+  outline: 2px solid var(--ink-chromex-yellow);
+  outline-offset: 3px;
+}
+
+.vhs-stage-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--vhs-stage-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Tapes & Decks Section
+   -------------------------------------------------------------------------- */
+
+.vhs-split-head {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 2rem 4rem;
+  align-items: end;
+  margin-bottom: 3.5rem;
+}
+
+.vhs-tapes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--vhs-rule);
+}
+
+.vhs-tape-item {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.vhs-sleeve {
+  width: 96px;
+  aspect-ratio: 0.56;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 12px 22px -12px rgba(23, 22, 26, 0.45), 0 0 0 1px rgba(23, 22, 26, 0.14);
+}
+
+.vhs-sleeve svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.vhs-tape-code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--vhs-ink-subtle);
+}
+
+.vhs-tape-name {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-top: 0.25rem;
+}
+
+.vhs-tape-desc {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--vhs-ink-muted);
+  margin-top: 0.6rem;
+}
+
+/* Decks & Generations block */
+.vhs-decks-wrap {
+  margin-top: 5rem;
+  padding-top: 4rem;
+  border-top: 1px solid var(--vhs-rule);
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 3rem 4rem;
+  align-items: start;
+}
+
+.vhs-deck-list {
+  list-style: none;
+  border-top: 1px solid var(--vhs-rule);
+}
+
+.vhs-deck-list li {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--vhs-rule);
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.vhs-deck-art {
+  width: 112px;
+  aspect-ratio: 2.5 / 1;
+  display: block;
+}
+
+.vhs-deck-name {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--vhs-ink);
+}
+
+.vhs-deck-spec {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--vhs-ink-subtle);
+  margin-top: 0.15rem;
+}
+
+.vhs-deck-desc {
+  font-size: 0.95rem;
+  color: var(--vhs-ink-muted);
+  margin-top: 0.45rem;
+  line-height: 1.55;
+}
+
+.vhs-gen-callout {
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--vhs-rule);
+}
+
+.vhs-gen-callout h3 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.vhs-gen-callout p {
+  font-size: 0.98rem;
+  color: var(--vhs-ink-muted);
+  margin-top: 0.6rem;
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   Mac Timeline + Glitches on Cue
+   -------------------------------------------------------------------------- */
+
+.vhs-mac-frame {
+  margin-top: 3rem;
+  background: var(--vhs-stage);
+  border: 1px solid rgba(23, 22, 26, 0.25);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 32px 64px -32px rgba(23, 22, 26, 0.4);
+}
+
+.vhs-mac-frame img {
+  width: 100%;
+}
+
+.vhs-glitches-grid {
+  margin-top: 3.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: 3rem 4rem;
+  align-items: start;
+}
+
+.vhs-glitch-list {
+  list-style: none;
+  border-top: 1px solid var(--vhs-rule);
+}
+
+.vhs-glitch-list li {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 0.5rem 1.5rem;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--vhs-rule);
+  align-items: baseline;
+}
+
+.vhs-glitch-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--vhs-ink);
+}
+
+.vhs-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  border: 1px solid rgba(23, 22, 26, 0.2);
+}
+
+.vhs-glitch-desc {
+  font-size: 0.93rem;
+  color: var(--vhs-ink-muted);
+  line-height: 1.5;
+}
+
+.vhs-osd-note {
+  border-left: 3px solid var(--ink-amber);
+  padding-left: 1.5rem;
+}
+
+.vhs-osd-stamp {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #ffb24d;
+  background: var(--vhs-stage);
+  display: inline-block;
+  padding: 0.45rem 0.75rem;
+  margin-bottom: 1.15rem;
+  line-height: 1.35;
+}
+
+.vhs-osd-note h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--vhs-ink);
+}
+
+.vhs-osd-note p {
+  font-size: 0.95rem;
+  color: var(--vhs-ink-muted);
+  margin-top: 0.6rem;
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   iPhone + Coupled Audio & Workflow (inspired by Soft Break's clean split)
+   -------------------------------------------------------------------------- */
+
+.vhs-phone-split {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 5rem;
+  align-items: center;
+}
+
+.vhs-phone-col {
+  margin: 0;
+  text-align: center;
+}
+
+.vhs-phone {
+  width: 290px;
+  border-radius: 42px;
+  overflow: hidden;
+  aspect-ratio: 540 / 1170;
+  background: var(--vhs-stage) url(../images/vhs/iphone-preview.jpg) center / cover;
+  box-shadow: 0 0 0 10px #16151a, 0 36px 70px -28px rgba(23, 22, 26, 0.48);
+  margin: 10px;
+}
+
+.vhs-phone video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vhs-phone-caption {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--vhs-ink-subtle);
+  margin-top: 1.5rem;
+}
+
+.vhs-points {
+  list-style: none;
+}
+
+.vhs-points li {
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--vhs-rule);
+}
+
+.vhs-points li:last-child {
+  border-bottom: 1px solid var(--vhs-rule);
+}
+
+.vhs-points h3 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--vhs-ink);
+}
+
+.vhs-points p {
+  font-size: 1.02rem;
+  line-height: 1.62;
+  color: var(--vhs-ink-muted);
+  margin-top: 0.6rem;
+}
+
+/* Service bulletin / release note (easy to remove once v1.0.1 ships) */
+.vhs-bulletin {
+  margin-top: 4rem;
+  padding: 1.75rem 2rem;
+  background: var(--vhs-paper-deep);
+  border: 1px solid var(--vhs-rule-strong);
+  border-left: 3px solid var(--ink-vidtek-blue);
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 1rem 2.5rem;
+  align-items: start;
+}
+
+.vhs-bulletin-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-vidtek-navy);
+  line-height: 1.5;
+}
+
+.vhs-bulletin-status {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--vhs-ink-subtle);
+}
+
+.vhs-bulletin h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--vhs-ink);
+}
+
+.vhs-bulletin p {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--vhs-ink-muted);
+  margin-top: 0.5rem;
+  max-width: 66ch;
+}
+
+.vhs-bulletin a {
+  color: var(--vhs-ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--vhs-rule-strong);
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.vhs-bulletin a:hover {
+  color: var(--ink-vidtek-red);
+  border-color: var(--ink-vidtek-red);
+}
+
+/* --------------------------------------------------------------------------
+   Technical Spec Sheet (Hardware Manual Table)
+   -------------------------------------------------------------------------- */
+
+.vhs-specs-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: 3rem 4rem;
+  align-items: start;
+}
+
+.vhs-specs-table {
+  border-top: 1px solid var(--vhs-ink);
+}
+
+.vhs-specs-row {
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr);
+  gap: 0.5rem 1.5rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--vhs-rule);
+  align-items: baseline;
+}
+
+.vhs-specs-row dt {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vhs-ink-subtle);
+}
+
+.vhs-specs-row dd {
+  font-size: 0.96rem;
+  color: var(--vhs-ink);
+}
+
+/* --------------------------------------------------------------------------
+   Closing Band & Footer
+   -------------------------------------------------------------------------- */
+
+.vhs-close {
+  padding: 5.5rem 0;
+  background: var(--vhs-stage);
+  color: var(--vhs-stage-ink);
+}
+
+.vhs-close-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.vhs-close-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4.25rem);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 0.92;
+  margin-top: 1rem;
+}
+
+.vhs-close-copy {
+  font-size: 1.05rem;
+  color: var(--vhs-stage-muted);
+  margin-top: 0.9rem;
+  max-width: 52ch;
+}
+
+.vhs-close-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.vhs-btn-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: var(--vhs-stage-ink);
+  color: var(--vhs-stage);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 1rem 1.6rem;
+  border: 1px solid var(--vhs-stage-ink);
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.vhs-btn-light:hover {
+  background: var(--ink-chromex-yellow);
+  border-color: var(--ink-chromex-yellow);
+  color: var(--vhs-stage);
+}
+
+.vhs-close-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--vhs-stage-muted);
+  letter-spacing: 0.04em;
+}
+
+footer {
+  background: var(--vhs-paper);
+  border-top: 1px solid var(--vhs-rule);
+  padding: 2.25rem 0;
+}
+
+footer .vhs-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  color: var(--vhs-ink-subtle);
+}
+
+footer a {
+  text-decoration: none;
+  color: var(--vhs-ink-muted);
+  transition: color 0.2s ease;
+}
+
+footer a:hover {
+  color: var(--vhs-ink);
+}
+
+.vhs-footer-links {
+  display: flex;
+  gap: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 960px) {
+  .vhs-hero-grid,
+  .vhs-split-head,
+  .vhs-decks-wrap,
+  .vhs-glitches-grid,
+  .vhs-specs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vhs-tapes-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .vhs-phone-split {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+    justify-items: center;
+  }
+}
+
+@media (max-width: 768px) {
+  nav {
+    padding: 1.5rem 1.5rem;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    inset: 0;
+    background: var(--vhs-paper);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2.5rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .nav-links.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-links a {
+    font-size: 1rem;
+    color: var(--color-text);
+  }
+
+  .vhs-wrap {
+    padding: 0 1.5rem;
+  }
+
+  .vhs-hero {
+    padding-top: 7.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .vhs-section {
+    padding: 4rem 0;
+  }
+
+  .vhs-stage-band {
+    padding: 4rem 0;
+  }
+
+  .vhs-banner {
+    aspect-ratio: 16 / 9;
+    margin-top: 2.5rem;
+  }
+
+  .vhs-glitch-list li,
+  .vhs-specs-row,
+  .vhs-bulletin {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .vhs-bulletin {
+    padding: 1.35rem 1.4rem;
+    margin-top: 3rem;
+  }
+
+  .vhs-deck-list li {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .vhs-phone {
+    width: min(260px, 74vw);
+    border-radius: 36px;
+  }
+}
