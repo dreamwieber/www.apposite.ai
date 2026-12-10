@@ -239,8 +239,13 @@
     .contact-section {
       text-align: center;
       padding: 4rem;
+      margin-bottom: 4rem;
       background: var(--color-bg-elevated);
       border: 1px solid var(--color-border);
+    }
+
+    .support-grid-label {
+      text-align: center;
     }
 
     .contact-section h2 {
@@ -408,7 +413,24 @@
     </header>
 
     <section class="content">
+      <div class="contact-section">
+        <h2>Need help with one of our apps, or have a feature request?</h2>
+        <p>Email us and we&rsquo;ll get back to you:</p>
+        <p><a href="mailto:support@apposite.ai">support@apposite.ai</a></p>
+      </div>
+
+      <p class="page-label support-grid-label">About our apps</p>
       <div class="support-grid">
+        <a href="vhs/" class="support-card">
+          <h2>VHS Effect</h2>
+          <p>Tapes, decks, glitches, and tape audio, plus the latest release notes.</p>
+          <span class="arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M7 17L17 7M17 7H7M17 7V17"/>
+            </svg>
+          </span>
+        </a>
+
         <a href="metaballs-help.html" class="support-card">
           <h2>Metaballs Help</h2>
           <p>Learn how to sculpt, save, and export your creations in Metaballs: Spatial.</p>
@@ -438,12 +460,6 @@
             </svg>
           </span>
         </a>
-      </div>
-
-      <div class="contact-section">
-        <h2>Need more help?</h2>
-        <p>For questions, concerns, or feedback:</p>
-        <p><a href="mailto:support@apposite.ai">support@apposite.ai</a></p>
       </div>
     </section>
   </main>
